@@ -4,18 +4,65 @@ import { GatsbyImage } from "gatsby-plugin-image";
 
 import Layout from "../components/Layout";
 import SearchEngineOptimization from "../components/SEO";
-import Testimonials from "../components/Repeating/Testimonials";
+import {
+  Accordion,
+  AccordionItem,
+  AccordionItemButton,
+  AccordionItemHeading,
+  AccordionItemPanel,
+  AccordionItemState,
+} from "react-accessible-accordion";
 import ValueProps from "../components/Repeating/ValueProps";
 import Resources from "../components/Repeating/Resources";
 import CallToAction from "../components/Repeating/CTA";
 import ButtonGhost from "../components/Button/ButtonGhost";
 
+const faqs = [
+  {
+    question: "Where is La Quinta Kidney Center?",
+    answer: "La Quinta Kidney Center is at 43576 Washington Street, Suite 101, La Quinta, CA 92253, just off Fred Waring Drive. Our Coachella Valley Nephrology office shares the building in Suite 100. You can reach the dialysis clinic at (760) 200-1000.",
+    linkText: "(760) 200-1000",
+    href: "tel:7602001000",
+  },
+  {
+    question: "What types of dialysis does La Quinta Kidney Center offer?",
+    answer: "La Quinta Kidney Center offers hemodialysis and peritoneal dialysis. Hemodialysis patients usually come in three times a week, for three to four hours per visit. Your nephrologist helps you choose the option that fits your health and your routine, and you can read how each treatment works before you decide.",
+    linkText: "how each treatment works",
+    href: "https://www.kidneyinstitutes.com/dialysis-services",
+  },
+  {
+    question: "Who is the medical director at La Quinta Kidney Center?",
+    answer: "Dr. Naren Chandrashekar, a board-certified nephrologist, is the on-site medical director of La Quinta Kidney Center. He has cared for Coachella Valley patients since 2002 and also directs the Kidney Institute at Eisenhower Medical Center in Rancho Mirage. You can meet our physicians and care team before your first visit.",
+    linkText: "meet our physicians and care team",
+    href: "https://www.kidneyinstitutes.com/team",
+  },
+  {
+    question: "Can I get dialysis in La Quinta while I’m visiting for the winter?",
+    answer: "Contact us before you arrive, and we’ll check whether we can treat you at La Quinta Kidney Center during your stay. Our team can also help you plan dialysis around your travels, whether you’re coming to the desert or heading home.",
+    linkText: "plan dialysis around your travels",
+    href: "https://www.kidneyinstitutes.com/traveling-on-dialysis",
+  },
+  {
+    question: "What should I do before my first visit?",
+    answer: "Visit our patient resources page to fill out your new patient forms and check the insurance plans we accept. That way, we’re ready to begin your care when you arrive.",
+    linkText: "patient resources page",
+    href: "https://www.kidneyinstitutes.com/resources",
+  },
+  {
+    question: "Do I need to be on dialysis to see a kidney doctor in La Quinta?",
+    answer: "No. Our Coachella Valley Nephrology office in Suite 100 sees patients who are not on dialysis. Our nephrologists diagnose and treat kidney disease, high blood pressure, and electrolyte disorders. Call (760) 200-1000 to book a visit.",
+    linkText: "diagnose and treat kidney disease",
+    href: "https://www.kidneyinstitutes.com/nephrology",
+  },
+];
+
 const Page = ({ data }) => {
   return (
     <Layout headerHasBorder={true}>
       <SearchEngineOptimization
-        title="La Quinta Kidney Center | Nephrology & Dialysis Clinic"
-        description="At the La Quinta Kidney Center, we're a team of friendly kidney doctors and dialysis clinic nurses with years of experience caring for patients."
+        documentTitle="La Quinta Kidney Center | Dialysis Clinic in La Quinta, CA"
+        title="La Quinta Kidney Center | Dialysis Clinic in La Quinta, CA"
+        description="Independent, physician-owned dialysis in La Quinta, CA, with hemodialysis, peritoneal dialysis, and an on-site medical director. Call us to plan your care."
         // openGraphImage={data.openGraphImage.publicURL}
         // twitterOpenGraphImage={data.twitterOpenGraphImage.publicURL}
 
@@ -28,7 +75,7 @@ const Page = ({ data }) => {
               "@id":
                 "https://www.kidneyinstitutes.com/la-quinta-kidney-center#webpage",
               url: "https://www.kidneyinstitutes.com/la-quinta-kidney-center",
-              name: "La Quinta Kidney Center | Nephrology & Dialysis Clinic",
+              name: "La Quinta Kidney Center | Dialysis Clinic in La Quinta, CA",
               isPartOf: {
                 "@id": "https://www.kidneyinstitutes.com/#website",
               },
@@ -74,7 +121,7 @@ const Page = ({ data }) => {
               openingHoursSpecification: [
                 {
                   "@type": "OpeningHoursSpecification",
-                  dayOfWeek: ["Monday", "Wednesday"],
+                  dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
                   opens: "05:30",
                   closes: "18:00",
                 },
@@ -163,6 +210,15 @@ const Page = ({ data }) => {
               "@id": "https://www.kidneyinstitutes.com/#logo",
               url: "https://www.kidneyinstitutes.com/static/ea94a5b767f30e2decfc8f9e920d35db/Logo-grayscale%20stacked.png",
             },
+            {
+              "@type": "FAQPage",
+              "@id": "https://www.kidneyinstitutes.com/la-quinta-kidney-center#faq",
+              mainEntity: faqs.map(({ question, answer }) => ({
+                "@type": "Question",
+                name: question,
+                acceptedAnswer: { "@type": "Answer", text: answer },
+              })),
+            },
           ],
         }}
       />
@@ -175,27 +231,9 @@ const Page = ({ data }) => {
                 Dialysis Clinic
               </div>
               <h1>La Quinta Kidney Center: Dialysis Center in La Quinta, CA</h1>
-              <p>
-                The La Quinta Kidney Center is a{" "}
-                <a
-                  href="https://www.kidneyinstitutes.com/dialysis-services"
-                  className="font-bold text-[#162d6d]"
-                >
-                  dialysis center in La Quinta
-                </a>
-                , CA, part of{" "}
-                <a
-                  href="https://www.kidneyinstitutes.com/"
-                  className="font-bold text-[#162d6d]"
-                >
-                  Kidney Institute of the Desert
-                </a>
-                . We’re a team of friendly kidney doctors and dialysis clinic
-                nurses with years of experience caring for patients. Our goal is
-                to help educate our patients about their kidney care and support
-                them with treatments that are as comfortable and stress-free as
-                possible.
-              </p>
+              <p>{"La Quinta Kidney Center is an independent, physician-owned dialysis clinic at 43576 Washington Street, Suite 101, in La Quinta, California. The clinic is part of "}<a href="https://www.kidneyinstitutes.com/" className="font-bold text-[#162d6d]">{"Kidney Institute of the Desert"}</a>{" and has been Medicare-certified since 2011. Nephrologist Dr. Naren Chandrashekar serves as its on-site medical director."}</p>
+              <p>{"Hearing that you need dialysis can stop you in your tracks. It’s normal to worry about your schedule, your energy, and what treatment will feel like. Here in La Quinta, you won’t figure it out alone."}</p>
+              <p>{"From your first visit, a nephrologist, nurses, a dietitian, and a social worker are on your side, and together they build a care plan around your life. Getting started is simple: "}<a href="https://www.kidneyinstitutes.com/resources" className="font-bold text-[#162d6d]">{"complete your new patient paperwork"}</a>{" before you come in, and we’ll be ready to welcome you, kidney warrior."}</p>
               <ul className="space-y-2">
                 <li className="flex items-center text-secondary-900 font-semibold text-sm">
                   <img src={data.mapPin.publicURL} alt="" className="mr-3" />
@@ -210,11 +248,11 @@ const Page = ({ data }) => {
                 </li>
                 <li className="flex items-center text-secondary-900 font-semibold text-sm">
                   <img src={data.clock.publicURL} alt="" className="mr-3" />
-                  <span>Monday and Wednesday 5:30 a.m. - 6:00 p.m.</span>
+                  <span>Monday to Saturday 5:30 a.m. to 6:00 p.m.</span>
                 </li>
                 <li className="flex items-center text-secondary-900 font-semibold text-sm">
                   <img src={data.phone.publicURL} alt="" className="mr-3" />
-                  <a href="tel:760-200-1000" className="hover:text-primary-900">
+                  <a href="tel:7602001000" className="hover:text-primary-900">
                     (760) 200-1000
                   </a>
                 </li>
@@ -245,34 +283,9 @@ const Page = ({ data }) => {
             </div>
             <div>
               <h2>Easy Access to Dialysis Services in La Quinta</h2>
-              <p>
-                Our number one priority is a patient’s health and comfort,
-                whether their treatment involves hemodialysis or peritoneal
-                dialysis. We provide expert, supportive dialysis services at our
-                La Quinta dialysis center for those who are living with kidney
-                disease. We also have dialysis clinics in{" "}
-                <a
-                  href="https://www.kidneyinstitutes.com/indio-kidney-institute"
-                  className="font-bold text-[#162d6d]"
-                >
-                  Indio
-                </a>
-                ,{" "}
-                <a
-                  href="https://www.kidneyinstitutes.com/rancho-mirage-kidney-institute"
-                  className="font-bold text-[#162d6d]"
-                >
-                  Rancho Mirage
-                </a>
-                , and{" "}
-                <a
-                  href="https://www.kidneyinstitutes.com/coachella-kidney-institute"
-                  className="font-bold text-[#162d6d]"
-                >
-                  Coachella
-                </a>
-                .
-              </p>
+              <p>{"Our La Quinta clinic offers both "}<a href="https://www.kidneyinstitutes.com/dialysis-services" className="font-bold text-[#162d6d]">{"hemodialysis and peritoneal dialysis"}</a>{", so your treatment can fit your health and your daily life. Most hemodialysis patients visit three times a week, for three to four hours each time."}</p>
+              <p>{"The clinic has 28 dialysis stations. Head nurse Yvonne Hamilton leads our La Quinta nursing team, and her nurses check on your comfort and answer your questions during your visits."}</p>
+              <p>{"Spending the winter in La Quinta? Reach out before you arrive, and we’ll see about "}<a href="https://www.kidneyinstitutes.com/traveling-on-dialysis" className="font-bold text-[#162d6d]">{"arranging dialysis during your stay"}</a>{" at our Washington Street clinic."}</p>
               <ButtonGhost href="/dialysis-services" text="Learn More" />
             </div>
           </div>
@@ -280,26 +293,9 @@ const Page = ({ data }) => {
           <div className="grid md:grid-cols-2 gap-y-8 md:gap-x-8 lg:gap-x-14 items-center">
             <div className="order-2 md:order-1">
               <h2>Top Nephrology Experts By Your Side</h2>
-              <p>
-                At the La Quinta Kidney Center, our physicians have spent years
-                building their expertise and knowledge in kidney care both here
-                and around the world. Our nephrologists are specialists in both
-                the{" "}
-                <a
-                  href="https://www.kidneyinstitutes.com/dialysis-services"
-                  className="font-bold text-[#162d6d]"
-                >
-                  diagnosis
-                </a>{" "}
-                and{" "}
-                <a
-                  href="https://www.kidneyinstitutes.com/nephrology"
-                  className="font-bold text-[#162d6d]"
-                >
-                  treatment of kidney disease
-                </a>
-                .
-              </p>
+              <p>{"At La Quinta Kidney Center, you see your medical director in person, not on a screen miles away. "}<a href="https://www.kidneyinstitutes.com/team" className="font-bold text-[#162d6d]">{"Dr. Naren Chandrashekar"}</a>{", a board-certified nephrologist, is the clinic’s on-site medical director."}</p>
+              <p>{"He trained in internal medicine and nephrology at UT Southwestern Medical Center and has cared for Coachella Valley patients since 2002. His father, Dr. Jambur Chandrashekar, is one of the founding members of La Quinta Kidney Center."}</p>
+              <p>{"Need to see a kidney doctor before or between treatments? Our "}<a href="https://www.kidneyinstitutes.com/rancho-mirage-coachella-valley-nephrology" className="font-bold text-[#162d6d]">{"Coachella Valley Nephrology office in La Quinta"}</a>{" is in the same building, in Suite 100. Your nephrologist and your dialysis team are steps apart."}</p>
               <ButtonGhost href="/nephrology" text="Learn More" />
             </div>
             <div className="order-1 md:order-2">
@@ -316,28 +312,51 @@ const Page = ({ data }) => {
 
       <ValueProps
         content={[
-          {},
-          {},
-          {
-            text: (
-              <>
-                Our La Quinta dialysis center is located on Washington Street,
-                just off Fred Waring Drive and near Colonel Mitchell Paige
-                Middle School.{" "}
-                <a
-                  href="https://www.kidneyinstitutes.com/locations"
-                  className="font-bold text-[#162d6d]"
-                >
-                  View all locations
-                </a>
-                .
-              </>
-            ),
-          },
+          { text: "Board-certified nephrologist Dr. Naren Chandrashekar directs your care on-site at La Quinta Kidney Center." },
+          { text: <>{"Our nurses guide your treatment, our dietitians help you "}<a href="https://www.kidneyinstitutes.com/kidney-nutrition-dialysis-diet" className="font-bold text-[#162d6d]">{"plan kidney-friendly meals"}</a>{" around potassium and phosphorus limits, and our social workers help with the everyday side of kidney care."}</> },
+          { text: <>{"Find Suite 101 on Washington Street, just off Fred Waring Drive. Colonel Mitchell Paige Middle School is nearby, and our nephrology office is in the same building, in Suite 100. "}<a href="https://www.kidneyinstitutes.com/locations" className="font-bold text-[#162d6d]">{"View all locations"}</a>{"."}</> },
         ]}
       />
-      <Testimonials />
+      <section className="mb-20 md:mb-32">
+        <div className="container">
+          <h2>Share Your La Quinta Experience</h2>
+          <p>{"Treated at La Quinta Kidney Center? Your words can comfort the next kidney warrior who feels nervous about starting dialysis. "}<a href="https://www.kidneyinstitutes.com/review-us/" className="font-bold text-[#162d6d]">{"Leave a review"}</a>{" and tell us how your care has gone. Please keep private health details out of your review."}</p>
+        </div>
+      </section>
       <Resources />
+      <section className="mb-20 md:mb-32">
+        <div className="container">
+          <div className="grid md:grid-cols-12 gap-y-12 md:gap-x-10 lg:gap-x-20">
+            <h2 className="md:col-start-1 md:col-span-5 font-body text-mobile-4xl md:text-4xl">La Quinta Kidney Center FAQ</h2>
+            <Accordion allowZeroExpanded className="md:col-end-13 md:col-span-7 border-t border-solid border-black/30">
+              {faqs.map(({ question, answer, linkText, href }) => {
+                const linkAt = answer.indexOf(linkText);
+                return (
+                <AccordionItem key={question} className="border-b border-solid border-black/30 py-7">
+                  <AccordionItemHeading aria-level={3}>
+                    <AccordionItemButton className="flex items-center justify-between focus:outline-none">
+                      <h3 className="font-body text-base font-semibold mb-0">{question}</h3>
+                      <AccordionItemState>
+                        {({ expanded }) => (
+                          <i aria-hidden="true" className={`fal ${expanded ? "fa-minus" : "fa-plus"} text-xl text-primary-900 ml-6`} />
+                        )}
+                      </AccordionItemState>
+                    </AccordionItemButton>
+                  </AccordionItemHeading>
+                  <AccordionItemPanel className="pt-4 animate-fadeIn">
+                    <p className="mb-0">
+                      {answer.slice(0, linkAt)}
+                      <a href={href} className="font-bold text-[#162d6d]">{linkText}</a>
+                      {answer.slice(linkAt + linkText.length)}
+                    </p>
+                  </AccordionItemPanel>
+                </AccordionItem>
+                );
+              })}
+            </Accordion>
+          </div>
+        </div>
+      </section>
       <CallToAction />
     </Layout>
   );
