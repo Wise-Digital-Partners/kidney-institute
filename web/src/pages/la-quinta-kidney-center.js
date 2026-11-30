@@ -335,7 +335,7 @@ const Page = ({ data }) => {
                 <AccordionItem key={question} className="border-b border-solid border-black/30 py-7">
                   <AccordionItemHeading aria-level={3}>
                     <AccordionItemButton className="flex items-center justify-between focus:outline-none">
-                      <h3 className="font-body text-base font-semibold mb-0">{question}</h3>
+                      <h3 role="presentation" className="font-body text-base font-semibold mb-0">{question}</h3>
                       <AccordionItemState>
                         {({ expanded }) => (
                           <i aria-hidden="true" className={`fal ${expanded ? "fa-minus" : "fa-plus"} text-xl text-primary-900 ml-6`} />
