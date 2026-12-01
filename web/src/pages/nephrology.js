@@ -545,11 +545,32 @@ const Page = ({ data }) => {
                   </ul>
                   <p>
                     When kidney disease reaches a point where dialysis becomes
-                    necessary, our nephrologists coordinate directly with our
-                    own dialysis services, so your care team does not change and
+                    necessary, our nephrologists coordinate directly with{" "}
+                    <a href="https://www.kidneyinstitutes.com/dialysis-services" className="font-bold text-[#162d6d]">
+                      our own dialysis services
+                    </a>
+                    , so your care team does not change and
                     your medical history does not need to be re-explained to
                     someone new.
                   </p>
+                  <div className="rounded-xl bg-gray-50 p-5 md:p-8 mt-8">
+                    <h3>Moving Toward Dialysis? You Will Not Face It Alone.</h3>
+                    <p>If your kidneys are slowing down, we plan the next step with you early. Our nephrologists work with our own dialysis clinics, so your care stays with people who already know you.</p>
+                    <div className="flex flex-wrap gap-3">
+                      <a
+                        href="https://www.kidneyinstitutes.com/dialysis-services"
+                        className="px-5 py-3 min-w-[160px] h-[50px] rounded-4xl inline-flex items-center justify-center text-center font-heading font-semibold no-underline bg-primary-900 hover:bg-primary-700 text-white hover:text-white"
+                      >
+                        Explore Dialysis Services
+                      </a>
+                      <a
+                        href="tel:7603478181"
+                        className="px-5 py-3 min-w-[160px] h-[50px] rounded-4xl inline-flex items-center justify-center text-center font-heading font-semibold no-underline bg-transparent border border-solid text-primary-900 hover:text-white border-primary-900 hover:bg-primary-900"
+                      >
+                        For Dialysis: (760) 347-8181
+                      </a>
+                    </div>
+                  </div>
                 </div>
 
                 <div id="anchor-3" className="mb-14 lg:mb-12">
@@ -559,7 +580,11 @@ const Page = ({ data }) => {
                     patients remotely, with a medical director overseeing
                     multiple facilities and rarely present in person. Kidney
                     Institute of the Desert works differently. Our nephrologists
-                    serve as on-site medical directors at our clinics, so the
+                    serve as{" "}
+                    <a href="https://www.kidneyinstitutes.com/team" className="font-bold text-[#162d6d]">
+                      on-site medical directors
+                    </a>{" "}
+                    at our clinics, so the
                     physician responsible for your care is in the building, not
                     managing your case remotely across markets.
                   </p>
@@ -623,6 +648,24 @@ const Page = ({ data }) => {
                       care, not a separate referral.
                     </li>
                   </ol>
+                  <div className="rounded-xl bg-gray-50 p-5 md:p-8 mt-8">
+                    <h3>Ready for Your First Visit?</h3>
+                    <p>Call our nephrology office to schedule, or fill out your new-patient forms before you arrive. Completing the forms is voluntary, and your information is protected under HIPAA and used only to care for you.</p>
+                    <div className="flex flex-wrap gap-3">
+                      <a
+                        href="tel:7603604433"
+                        className="px-5 py-3 min-w-[160px] h-[50px] rounded-4xl inline-flex items-center justify-center text-center font-heading font-semibold no-underline bg-primary-900 hover:bg-primary-700 text-white hover:text-white"
+                      >
+                        Call (760) 360-4433
+                      </a>
+                      <a
+                        href="https://www.kidneyinstitutes.com/resources"
+                        className="px-5 py-3 min-w-[160px] h-[50px] rounded-4xl inline-flex items-center justify-center text-center font-heading font-semibold no-underline bg-transparent border border-solid text-primary-900 hover:text-white border-primary-900 hover:bg-primary-900"
+                      >
+                        Get New Patient Forms
+                      </a>
+                    </div>
+                  </div>
                 </div>
 
                 <div id="anchor-5">
@@ -649,14 +692,7 @@ const Page = ({ data }) => {
                     the waiting room. We accept 18 or more insurance providers,
                     including Aetna, Blue Cross, Blue Shield, Cigna, Kaiser,
                     IEHP Direct, Tricare, and Veterans plans, and our team can
-                    help verify your coverage as part of{" "}
-                    <a
-                      href="https://www.kidneyinstitutes.com/resources"
-                      className="font-bold text-[#162d6d]"
-                    >
-                      new-patient onboarding
-                    </a>
-                    .
+                    help verify your coverage as part of new-patient onboarding.
                   </p>
                 </div>
               </StyledContent>
@@ -710,6 +746,17 @@ const Page = ({ data }) => {
         <div className="container">
           <header className="mb-10 md:mb-12">
             <h2>Our Treatment Team</h2>
+            <p>
+              Our nephrologists work beside nurses, dietitians, and social workers who support you at every visit. Get to know the people who will care for you.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <a
+                href="https://www.kidneyinstitutes.com/team"
+                className="px-5 py-3 min-w-[160px] h-[50px] rounded-4xl inline-flex items-center justify-center text-center font-heading font-semibold no-underline bg-primary-900 hover:bg-primary-700 text-white hover:text-white"
+              >
+                Meet Our Full Care Team
+              </a>
+            </div>
           </header>
 
           <div className="grid md:grid-cols-3 gap-y-10 md:gap-x-5 lg:gap-x-10">
