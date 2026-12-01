@@ -555,7 +555,11 @@ const Page = ({ data }) => {
                   </p>
                   <div className="rounded-xl bg-gray-50 p-5 md:p-8 mt-8">
                     <h3>Moving Toward Dialysis? You Will Not Face It Alone.</h3>
-                    <p>If your kidneys are slowing down, we plan the next step with you early. Our nephrologists work with our own dialysis clinics, so your care stays with people who already know you.</p>
+                    <p>
+                      If your kidneys are slowing down, we plan the next step with
+                      you early. Our nephrologists work with our own dialysis
+                      clinics, so your care stays with people who already know you.
+                    </p>
                     <div className="flex flex-wrap gap-3">
                       <a
                         href="https://www.kidneyinstitutes.com/dialysis-services"
@@ -650,7 +654,12 @@ const Page = ({ data }) => {
                   </ol>
                   <div className="rounded-xl bg-gray-50 p-5 md:p-8 mt-8">
                     <h3>Ready for Your First Visit?</h3>
-                    <p>Call our nephrology office to schedule, or fill out your new-patient forms before you arrive. Completing the forms is voluntary, and your information is protected under HIPAA and used only to care for you.</p>
+                    <p>
+                      Call our nephrology office to schedule, or fill out your
+                      new-patient forms before you arrive. Completing the forms is
+                      voluntary, and your information is protected under HIPAA and
+                      used only to care for you.
+                    </p>
                     <div className="flex flex-wrap gap-3">
                       <a
                         href="tel:7603604433"
