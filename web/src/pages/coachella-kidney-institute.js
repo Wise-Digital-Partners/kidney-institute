@@ -4,18 +4,54 @@ import { GatsbyImage } from "gatsby-plugin-image";
 
 import Layout from "../components/Layout";
 import SearchEngineOptimization from "../components/SEO";
+import {
+  Accordion,
+  AccordionItem,
+  AccordionItemButton,
+  AccordionItemHeading,
+  AccordionItemPanel,
+  AccordionItemState,
+} from "react-accessible-accordion";
 import Testimonials from "../components/Repeating/Testimonials";
 import ValueProps from "../components/Repeating/ValueProps";
 import Resources from "../components/Repeating/Resources";
 import CallToAction from "../components/Repeating/CTA";
 import ButtonGhost from "../components/Button/ButtonGhost";
 
+const faqs = [
+  {
+    question: "Where is the Coachella Kidney Institute?",
+    answer: "The Coachella Kidney Institute is a dialysis clinic at 1413 6th Street, Coachella, CA 92236. It is in downtown Coachella, near City Hall and the post office. Call the clinic at (760) 391-5300.",
+  },
+  {
+    question: "What are the hours at the Coachella clinic?",
+    answer: "Our Coachella clinic treats patients on Mondays, Wednesdays, and Fridays, from 5:30 a.m. to 6:00 p.m. Call the clinic at (760) 391-5300 with scheduling questions. Need another day? Our Indio clinic is open Monday through Saturday, from 5:30 a.m. to 6:00 p.m. Call the Indio clinic at (760) 347-8181.",
+  },
+  {
+    question: "What kind of dialysis does the Coachella clinic offer?",
+    answer: "The Coachella Kidney Institute offers in-center hemodialysis. Nurses and trained technicians are with you at every session. Peritoneal dialysis, a home treatment, is available through our Indio clinic. To compare dialysis options, call our main dialysis line at (760) 347-8181. Our team will explain which clinic can help.",
+    linkText: "dialysis options",
+    href: "https://www.kidneyinstitutes.com/dialysis-services",
+  },
+  {
+    question: "Is the Coachella Kidney Institute Medicare-certified?",
+    answer: "Yes. The clinic has been Medicare-certified since 2013. It is part of Kidney Institute of the Desert, an independent, physician-owned practice serving the Coachella Valley since 1987.",
+  },
+  {
+    question: "How do I become a new patient at the Coachella clinic?",
+    answer: "Fill out our new patient forms before your first visit, then call (760) 391-5300. You can also ask your doctor for a referral. The information you share is voluntary and protected under HIPAA and our Privacy Policy.",
+    linkText: "new patient forms",
+    href: "https://www.kidneyinstitutes.com/resources",
+  },
+];
+
 const Page = ({ data }) => {
   return (
     <Layout headerHasBorder={true}>
       <SearchEngineOptimization
-        title="Coachella Kidney Institute | Nephrology & Dialysis Clinic"
-        description="At the Coachella Kidney Institute, we're a team of friendly kidney doctors and dialysis clinic nurses with years of experience caring for patients."
+        documentTitle="Coachella Clinic | Coachella Kidney Institute Dialysis"
+        title="Coachella Clinic | Coachella Kidney Institute Dialysis"
+        description="Visit our Coachella clinic at 1413 6th St. for in-center hemodialysis from a bilingual, physician-owned team. Open Mon, Wed, Fri from 5:30 a.m. Call today."
         // openGraphImage={data.openGraphImage.publicURL}
         // twitterOpenGraphImage={data.twitterOpenGraphImage.publicURL}
 
@@ -28,7 +64,7 @@ const Page = ({ data }) => {
               "@id":
                 "https://www.kidneyinstitutes.com/coachella-kidney-institute#webpage",
               url: "https://www.kidneyinstitutes.com/coachella-kidney-institute",
-              name: "Coachella Kidney Institute | Nephrology & Dialysis Clinic",
+              name: "Coachella Clinic | Coachella Kidney Institute Dialysis",
               isPartOf: {
                 "@id": "https://www.kidneyinstitutes.com/#website",
               },
@@ -151,6 +187,15 @@ const Page = ({ data }) => {
               "@id": "https://www.kidneyinstitutes.com/#logo",
               url: "https://www.kidneyinstitutes.com/static/ea94a5b767f30e2decfc8f9e920d35db/Logo-grayscale%20stacked.png",
             },
+            {
+              "@type": "FAQPage",
+              "@id": "https://www.kidneyinstitutes.com/coachella-kidney-institute#faq",
+              mainEntity: faqs.map(({ question, answer }) => ({
+                "@type": "Question",
+                name: question,
+                acceptedAnswer: { "@type": "Answer", text: answer },
+              })),
+            },
           ],
         }}
       />
@@ -162,17 +207,9 @@ const Page = ({ data }) => {
               <div className="bg-[#A68098] rounded text-center text-white text-xs font-semibold px-2 py-1 inline-flex mb-6">
                 Dialysis Clinic
               </div>
-              <h1>Coachella Kidney Institute</h1>
-              <p>
-                Kidney disease doesn&apos;t wait, and neither should your care.
-                The Coachella Kidney Institute brings specialist-level
-                nephrology and in-center hemodialysis directly to the heart of
-                Coachella so residents of the eastern Coachella Valley
-                don&apos;t have to travel far for the treatment they need. Our
-                bilingual team understands the community we serve and is
-                committed to providing attentive, culturally aware care at every
-                visit.
-              </p>
+              <h1>Coachella Kidney Institute: Dialysis Clinic in Coachella, CA</h1>
+              <p>The Coachella Kidney Institute is a Medicare-certified dialysis clinic at 1413 6th Street in downtown Coachella. Our Coachella clinic is close to City Hall and the post office, so care is easy to find.</p>
+              <p>{"We are part of "}<a href="https://www.kidneyinstitutes.com/about-us" className="font-bold text-[#162d6d]">{"Kidney Institute of the Desert"}</a>{", an independent, physician-owned practice serving the Valley since 1987. The clinic has been Medicare-certified since 2013. Kidney warriors in the eastern Coachella Valley can get care close to home. Our bilingual team knows this community. We treat you with care and respect at every visit."}</p>
               <ul className="space-y-2">
                 <li className="flex items-center text-secondary-900 font-semibold text-sm">
                   <img src={data.mapPin.publicURL} alt="" className="mr-3" />
@@ -187,7 +224,7 @@ const Page = ({ data }) => {
                 </li>
                 <li className="flex items-center text-secondary-900 font-semibold text-sm">
                   <img src={data.clock.publicURL} alt="" className="mr-3" />
-                  <span>Monday, Wednesday, Friday 5:30 a.m. - 6:00 p.m.</span>
+                  <span>Monday, Wednesday, Friday 5:30 a.m. to 6:00 p.m.</span>
                 </li>
                 <li className="flex items-center text-secondary-900 font-semibold text-sm">
                   <img src={data.phone.publicURL} alt="" className="mr-3" />
@@ -202,7 +239,7 @@ const Page = ({ data }) => {
                 image={data.hero.childImageSharp.gatsbyImageData}
                 width="560"
                 className="rounded-xl md:rounded-4xl"
-                alt="Coachella Kidney Institute clinic providing nephrology care and patient-centered dialysis services"
+                alt="Coachella Kidney Institute dialysis clinic at 1413 6th Street in downtown Coachella"
               />
             </div>
           </div>
@@ -217,60 +254,37 @@ const Page = ({ data }) => {
                 image={data.dialysis.childImageSharp.gatsbyImageData}
                 width="560"
                 className="rounded-xl md:rounded-4xl"
-                alt="In-center hemodialysis station at Coachella Kidney Institute"
+                alt="In-center hemodialysis chairs at the Coachella Kidney Institute dialysis clinic"
               />
             </div>
             <div>
-              <h2>
-                {" "}
-                In-Center Hemodialysis Serving Coachella and the Eastern Valley
-              </h2>
-              <p>
-                Patients living with end-stage renal disease (ESRD) or advanced
-                chronic kidney disease (CKD) need reliable, consistent access to
-                dialysis treatment. Our Coachella clinic offers in-center
-                <a href="https://www.kidneyinstitutes.com/dialysis-services">
-                  hemodialysis services
-                </a>
-                , with trained technicians and nursing staff present at every
-                session. Because we&apos;re centrally located near Coachella
-                City Hall on 6th Street, our patients spend less time commuting
-                and more time recovering. The clinic is Medicare-certified and
-                has maintained a quality rating, a reflection of the clinical
-                standards our team upholds every single treatment day.
-              </p>
-              <ButtonGhost href="/dialysis-services" text="Learn More" />
+              <h2>Our Coachella Clinic: In-Center Hemodialysis Close to Home</h2>
+              <p>{"A kidney failure diagnosis is a lot to take in. Kidney failure, also called end-stage renal disease (ESRD), means your kidneys can no longer do their job. Our Coachella clinic offers "}<a href="https://www.kidneyinstitutes.com/dialysis-services" className="font-bold text-[#162d6d]">{"in-center hemodialysis"}</a>{", which means treatment at our clinic instead of at home."}</p>
+              <p>{"Nurses and trained technicians are with you at every session. Treatments run three times a week, usually three to four hours each."}</p>
+              <p>{"We are on 6th Street in downtown Coachella, near City Hall and the post office. You spend less time driving and more time recovering. Patients from Coachella, Mecca, and Thermal can get treatment here without driving to Indio."}</p>
+              <p>{"Dr. Jambur Chandrashekar is one of the founding members of the Coachella Kidney Institute. He has cared for Valley patients since 1979."}</p>
+              <p>{"We treat patients on Mondays, Wednesdays, and Fridays, starting as early as 5:30 a.m. Need a different day? Our "}<a href="https://www.kidneyinstitutes.com/indio-kidney-institute" className="font-bold text-[#162d6d]">{"Indio clinic"}</a>{" is open Monday through Saturday. It also offers peritoneal dialysis, a home treatment option."}</p>
+              <p>{"Spending the winter in the desert? Our team helps visiting patients plan for "}<a href="https://www.kidneyinstitutes.com/traveling-on-dialysis" className="font-bold text-[#162d6d]">{"dialysis while traveling"}</a>{"."}</p>
+              <ButtonGhost href="/dialysis-services" text="Learn More" ariaLabel="Learn more about dialysis services" />
             </div>
           </div>
 
           <div className="grid md:grid-cols-2 gap-y-8 md:gap-x-8 lg:gap-x-14 items-center">
             <div className="order-2 md:order-1">
-              <h2>
-                Your Kidney Doctor in Coachella — Nephrology Care Close to Home
-              </h2>
-              <p>
-                Finding a nephrologist who is both highly qualified and
-                genuinely accessible is not always easy. Our clinic puts
-                board-eligible kidney specialists within reach for residents of
-                Coachella, Mecca, Thermal, and surrounding communities who would
-                otherwise need to travel to Indio or Rancho Mirage for
-                specialist care.
-              </p>
-              <p>
-                Our nephrologists diagnose and manage the full spectrum of
-                kidney conditions, from hypertension-related kidney damage to
-                end-stage renal disease requiring dialysis, and work alongside
-                you to slow progression and protect your remaining kidney
-                function.
-              </p>
-              <ButtonGhost href="/nephrology" text="Learn More" />
+              <h2>Kidney Doctors Who Lead Your Care in Coachella</h2>
+              <p>{"Coachella Valley Nephrology is our physician practice. Two board-certified nephrologists lead it: "}<a href="https://www.kidneyinstitutes.com/team" className="font-bold text-[#162d6d]">{"Dr. Naren Chandrashekar and Dr. Jambur Chandrashekar"}</a>{"."}</p>
+              <p>{"Between them, they trained in India, Ireland, Canada, Los Angeles, Boston, and Dallas. That is worldwide expertise by your side."}</p>
+              <p>{"We are independent and physician-owned. Our medical directors are on-site at our clinics. That is the Kidney Institute difference: your doctors are in the building, not on a screen."}</p>
+              <p>{"Need an office visit with a nephrologist? "}<a href="https://www.kidneyinstitutes.com/indio-coachella-valley-nephrology" className="font-bold text-[#162d6d]">{"Coachella Valley Nephrology sees patients in Indio"}</a>{" and La Quinta. Call (760) 360-4433 to schedule."}</p>
+              <p>{"You can also learn how we "}<a href="https://www.kidneyinstitutes.com/nephrology" className="font-bold text-[#162d6d]">{"diagnose and treat kidney disease"}</a>{"."}</p>
+              <ButtonGhost href="/nephrology" text="Learn More" ariaLabel="Learn more about dialysis services" />
             </div>
             <div className="order-1 md:order-2">
               <GatsbyImage
                 image={data.nephrology.childImageSharp.gatsbyImageData}
                 width="560"
                 className="rounded-xl md:rounded-4xl"
-                alt="Nephrologist meeting with a kidney patient at Coachella Kidney Institute"
+                alt="Nephrologist explaining treatment options to a kidney patient in Coachella"
               />
             </div>
           </div>
@@ -281,21 +295,66 @@ const Page = ({ data }) => {
         content={[
           {
             heading: "Expert Care",
-            text: "Our Coachella nephrologists bring years of specialist experience — and take the time to explain your condition and your options clearly.",
+            text: "Our nephrologists are trained around the world and across the United States. They take time to explain your condition and your options clearly. They use plain language, so you know what comes next.",
           },
           {
             heading: "Friendly & Supportive Specialists",
-            text: "Our Coachella team believes that how you're treated between appointments matters too, so we make every visit feel a little less like a clinic and a little more like home.",
+            text: <>{"Our nurses, technicians, dietitians, and social workers support you every step of the way. Our dietitians help you build a "}<a href="https://www.kidneyinstitutes.com/kidney-nutrition-dialysis-diet" className="font-bold text-[#162d6d]">{"kidney-friendly eating plan"}</a>{". Our bilingual team makes each visit feel a little less like a clinic and a little more like home."}</>,
           },
           {
             heading: "Convenient Locations",
-            text: "Coachella residents shouldn't have to travel across the valley for specialist care. We're here in your community, steps from City Hall.",
+            text: <>{"Find us on 6th Street in downtown Coachella, near City Hall. Treatment runs Monday, Wednesday, and Friday, starting at 5:30 a.m. Want to compare clinics? See "}<a href="https://www.kidneyinstitutes.com/locations" className="font-bold text-[#162d6d]">{"all of our locations"}</a>{"."}</>,
           },
         ]}
       />
       <Testimonials />
+      <section className="mb-20 md:mb-32">
+        <div className="container">
+          <p>{"Want to hear from more kidney warriors? Read "}<a href="https://www.kidneyinstitutes.com/testimonials" className="font-bold text-[#162d6d]">{"what our patients say"}</a>{"."}</p>
+        </div>
+      </section>
       <Resources />
-      <CallToAction />
+      <section className="mb-20 md:mb-32">
+        <div className="container">
+          <div className="grid md:grid-cols-12 gap-y-12 md:gap-x-10 lg:gap-x-20">
+            <h2 className="md:col-start-1 md:col-span-5 font-body text-mobile-4xl md:text-4xl">Coachella Clinic Questions, Answered</h2>
+            <Accordion allowZeroExpanded className="md:col-end-13 md:col-span-7 border-t border-solid border-black/30">
+              {faqs.map(({ question, answer, linkText, href }) => {
+                const linkAt = linkText ? answer.indexOf(linkText) : -1;
+                return (
+                <AccordionItem key={question} className="border-b border-solid border-black/30 py-7">
+                  <AccordionItemHeading aria-level={3}>
+                    <AccordionItemButton className="flex items-center justify-between focus:outline-none">
+                      <h3 role="presentation" className="font-body text-base font-semibold mb-0">{question}</h3>
+                      <AccordionItemState>
+                        {({ expanded }) => (
+                          <i aria-hidden="true" className={`fal ${expanded ? "fa-minus" : "fa-plus"} text-xl text-primary-900 ml-6`} />
+                        )}
+                      </AccordionItemState>
+                    </AccordionItemButton>
+                  </AccordionItemHeading>
+                  <AccordionItemPanel className="pt-4 animate-fadeIn">
+                    <p className="mb-0">
+                      {linkAt < 0 ? answer : (
+                        <>
+                          {answer.slice(0, linkAt)}
+                          <a href={href} className="font-bold text-[#162d6d]">{linkText}</a>
+                          {answer.slice(linkAt + linkText.length)}
+                        </>
+                      )}
+                    </p>
+                  </AccordionItemPanel>
+                </AccordionItem>
+                );
+              })}
+            </Accordion>
+          </div>
+        </div>
+      </section>
+      <CallToAction
+        locationHref="/locations"
+        subtext="Our goal is to build a relationship with each patient and develop individual treatment plans. Call the Coachella clinic at (760) 391-5300, or get in touch today. Come see why kidney warriors across the eastern Valley trust our Coachella clinic."
+      />
     </Layout>
   );
 };

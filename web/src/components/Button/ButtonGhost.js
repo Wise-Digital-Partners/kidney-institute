@@ -11,6 +11,7 @@ const Button = ({
   altStyle,
   icon,
   text,
+  ariaLabel,
 }) => {
   const Tag = href ? AniLink : "button";
   const target = outboundLink && "_blank";
@@ -33,6 +34,7 @@ const Button = ({
       onClick={onClick}
       type={type}
       alt-style={altStyle}
+      aria-label={ariaLabel}
     >
       {icon && (
         <i
