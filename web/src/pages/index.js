@@ -21,7 +21,7 @@ const Page = ({ data }) => {
     <Layout headerHasBorder={true}>
       <SearchEngineOptimization
         title="Kidney Institute of the Desert | Nephrology | Dialysis"
-        description="Looking for a top Indian Wells dialysis clinic & nephrologists? At the Kidney Institutes, we specialize in the diagnosis and treatment of kidney disease."
+        description="Kidney care right where you live. Visit us in Indio, Rancho Mirage, Coachella, or La Quinta, with medical directors on-site. Serving the Desert Since 1987."
         canonical="https://www.kidneyinstitutes.com/"
         // openGraphImage={data.openGraphImage.publicURL}
         // twitterOpenGraphImage={data.twitterOpenGraphImage.publicURL}

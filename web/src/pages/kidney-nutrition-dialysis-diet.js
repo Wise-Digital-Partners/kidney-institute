@@ -123,7 +123,7 @@ const Page = ({ data }) => {
               <p className="mb-0">
                 If you’re having kidney trouble or are on{" "}
                 <a
-                  href="https://www.kidneyinstitutes.com/kidney-nutrition-dialysis-diet"
+                  href="https://www.kidneyinstitutes.com/dialysis-services"
                   className="font-bold text-[#162d6d]"
                 >
                   dialysis
@@ -405,14 +405,38 @@ const Page = ({ data }) => {
             </div>
           </div>
 
-          <header className="max-w-3xl mb-10 md:mb-14">
+          <div className="rounded-xl bg-gray-50 p-5 md:p-8 mt-8">
+            <h3>Want a Plan Built Around Your Labs?</h3>
+            <p>Your dietitian sets your limits for sodium, fluids, phosphorus, and potassium from your blood work. Call the number that fits your care, and our team will help you take the next step.</p>
+            <div className="flex flex-wrap gap-3">
+              <a
+                href="tel:7603604433"
+                className="px-5 py-3 min-w-[160px] h-[50px] rounded-4xl inline-flex items-center justify-center text-center font-heading font-semibold no-underline bg-primary-900 hover:bg-primary-700 text-white hover:text-white"
+              >
+                Not on Dialysis: Call (760) 360-4433
+              </a>
+              <a
+                href="tel:7603478181"
+                className="px-5 py-3 min-w-[160px] h-[50px] rounded-4xl inline-flex items-center justify-center text-center font-heading font-semibold no-underline bg-transparent border border-solid text-primary-900 hover:text-white border-primary-900 hover:bg-primary-900"
+              >
+                On Dialysis: Call (760) 347-8181
+              </a>
+            </div>
+          </div>
+
+          <header className="max-w-3xl mt-8 mb-10 md:mb-14">
             <h2>How to Build a Kidney-Friendly Plate</h2>
             <p>
               Building a kidney-friendly plate is easier than it sounds once you
               know the pattern. Start with a lean protein like skinless chicken,
               turkey, or fish. Add a lower-potassium vegetable and a serving of
               white rice, pasta, or bread. Season with herbs and spices instead
-              of salt, and match your drink to your fluid limit.
+              of salt, and match your drink to your fluid limit. Not sure where
+              to start?{" "}
+              <a href="https://www.kidneyinstitutes.com/team" className="font-bold text-[#162d6d]">
+                Meet our care team
+              </a>
+              , the people who will build your plan with you.
             </p>
             <p>
               Your protein needs can change over time. Before dialysis, we may
@@ -525,20 +549,36 @@ const Page = ({ data }) => {
         <AreasWeServe
           heading="Get Your Nutritionist-Approved Diet Plan"
           subtext={
-            <p>
-              Our nutritionists can help you develop the right diet plan for
-              your kidney health. You can even get started before you visit with
-              our{" "}
-              <a
-                href="https://www.kidneyinstitutes.com/resources"
-                className="font-bold text-[#162d6d]"
-              >
-                new-patient forms
-              </a>
-              , which are protected under HIPAA and used only to care for you.
-              Check our locations below, where you can find our nutritionists
-              and care team.
-            </p>
+            <>
+              <p>
+                Our nutritionists can help you develop the right diet plan for
+                your kidney health. You can even get started before you visit
+                with our{" "}
+                <a
+                  href="https://www.kidneyinstitutes.com/resources"
+                  className="font-bold text-[#162d6d]"
+                >
+                  new-patient forms
+                </a>
+                , which are protected under HIPAA and used only to care for you.
+                Check our locations below, where you can find our nutritionists
+                and care team.
+              </p>
+              <div className="flex flex-wrap justify-center gap-3">
+                <a
+                  href="https://www.kidneyinstitutes.com/resources"
+                  className="px-5 py-3 min-w-[160px] h-[50px] rounded-4xl inline-flex items-center justify-center text-center font-heading font-semibold no-underline bg-primary-900 hover:bg-primary-700 text-white hover:text-white"
+                >
+                  Get New Patient Forms
+                </a>
+                <a
+                  href="https://www.kidneyinstitutes.com/dialysis-services"
+                  className="px-5 py-3 min-w-[160px] h-[50px] rounded-4xl inline-flex items-center justify-center text-center font-heading font-semibold no-underline bg-transparent border border-solid text-primary-900 hover:text-white border-primary-900 hover:bg-primary-900"
+                >
+                  Explore Dialysis Services
+                </a>
+              </div>
+            </>
           }
           className="m-0"
         />
@@ -569,7 +609,7 @@ const Page = ({ data }) => {
                 travel safely and continue your treatment.
               </p>
             </AniLink>
-            <AniLink fade to="/resources" className="group">
+            <AniLink fade to="/dialysis-services" className="group">
               <div className="overflow-hidden rounded-xl mb-6">
                 <GatsbyImage
                   image={data.resources.childImageSharp.gatsbyImageData}
